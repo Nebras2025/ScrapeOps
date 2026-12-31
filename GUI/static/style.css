@@ -1,0 +1,35 @@
+  :root { --bg:#0b1020; --card:#141b30; --line:#26304d; --text:#e8ecf8; --muted:#8d98b8; --accent:#6d7cff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--text); min-height:100vh;
+         background:radial-gradient(circle at top,#1b2450,var(--bg) 60%); padding:40px 16px; }
+  main { max-width:960px; margin:auto; }
+  h1 { font-size:clamp(1.8rem,5vw,2.6rem); }
+  header p { color:var(--muted); margin-top:8px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin-top:20px; }
+  .bar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { border:1px solid var(--line); background:transparent; color:var(--text); border-radius:10px;
+         padding:12px 20px; font:600 .95rem inherit; font-family:inherit; cursor:pointer; text-decoration:none; }
+  .primary { background:var(--accent); border-color:var(--accent); }
+  .btn:hover { filter:brightness(1.15); }
+  .btn:disabled, .off { opacity:.45; pointer-events:none; }
+  input { flex:1; min-width:180px; background:var(--bg); color:var(--text); border:1px solid var(--line);
+          border-radius:10px; padding:12px; font-size:1rem; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; }
+  .stats .card span { color:var(--muted); font-size:.85rem; }
+  .stats .card strong { display:block; font-size:1.7rem; margin-top:4px; }
+  #status { margin-top:14px; color:var(--muted); }
+  .spin::before { content:""; display:inline-block; width:14px; height:14px; margin-right:8px;
+                  border:2px solid var(--line); border-top-color:var(--accent); border-radius:50%;
+                  animation:spin .8s linear infinite; vertical-align:-2px; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .table { max-height:480px; overflow:auto; margin-top:16px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { padding:12px; text-align:left; border-bottom:1px solid var(--line); }
+  th { position:sticky; top:0; background:var(--card); color:var(--muted); cursor:pointer; user-select:none; }
+  tbody tr:hover { background:#1c2542; }
+.btn:focus-visible, th:focus-visible { outline:2px solid var(--text); outline-offset:2px; }
+#status.ok { color:#6ee7a8; }
+#status.bad { color:#ff8f8f; }
+#file { margin-top:8px; overflow-wrap:anywhere; }
+@media (prefers-reduced-motion:reduce) { .spin::before { animation:none; } }
+ 

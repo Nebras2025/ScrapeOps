@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Country Data Scraper</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Country Data Scraper</h1>
+    <p>Collect country, capital and population data from scrapethissite.com and save it to your Downloads folder.</p>
+  </header>
+ 
+  <section class="card">
+    <div class="bar">
+      <button class="btn primary" id="run">Run the Scraper</button>
+      <a class="btn off" id="csv" href="/api/download">Download CSV</a>
+    </div>
+    <p id="status" role="status">Ready.</p>
+    <p id="file" role="status"></p>
+  </section>
+ 
+  <section class="stats">
+    <div class="card"><span>Countries</span><strong id="total">–</strong></div>
+    <div class="card"><span>Total population</span><strong id="pop">–</strong></div>
+    <div class="card"><span>Time taken</span><strong id="time">–</strong></div>
+  </section>
+ 
+  <section class="card">
+    <div class="bar"><input id="search" placeholder="Search country or capital" aria-label="Search"></div>
+    <div class="table">
+      <table>
+        <thead><tr>
+          <th data-key="country">Country ↕</th>
+          <th data-key="capital">Capital ↕</th>
+          <th data-key="population">Population ↕</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
